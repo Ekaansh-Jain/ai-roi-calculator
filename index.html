@@ -258,8 +258,8 @@
 
             savingsDisplay.textContent = `${Math.round(savings * 100)}%`;
             weeklyHoursEl.textContent = weeklySaved.toFixed(1);
-            monthlySavingsEl.textContent = `$${Math.round(monthly).toLocaleString()}`;
-            yearlySavingsEl.textContent = `$${Math.round(yearly).toLocaleString()}`;
+            monthlySavingsEl.textContent = `$${Math.floor(monthly).toLocaleString()}`;
+            yearlySavingsEl.textContent = `$${Math.floor(yearly).toLocaleString()}`;
             daysBackEl.textContent = Math.round(daysPerYear);
 
             // Generate contextual AI insight based on savings tier
@@ -280,6 +280,8 @@
         hoursInput.addEventListener('input', calculate);
         rateInput.addEventListener('input', calculate);
         savingsSlider.addEventListener('input', calculate);
+        // Fix: 'change' event fallback for mobile Safari where 'input' doesn't fire on range sliders
+        savingsSlider.addEventListener('change', calculate);
 
         // Initial calculation on page load
         calculate();
