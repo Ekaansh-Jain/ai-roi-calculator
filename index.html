@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI ROI Calculator | ctaio.dev</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(90deg, #7f5af0, #2cb67d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #94a1b2;
+            font-size: 1.05rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #fffffe;
+            font-size: 0.95rem;
+        }
+
+        .input-group .hint {
+            font-size: 0.8rem;
+            color: #72757e;
+            margin-bottom: 0.4rem;
+        }
+
+        .input-group input[type="range"] {
+            width: 100%;
+            accent-color: #7f5af0;
+            cursor: pointer;
+        }
+
+        .input-group input[type="number"] {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fffffe;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input[type="number"]:focus {
+            border-color: #7f5af0;
+        }
+
+        .range-value {
+            text-align: right;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2cb67d;
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .result-item {
+            background: rgba(127, 90, 240, 0.08);
+            border: 1px solid rgba(127, 90, 240, 0.2);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .result-item:hover {
+            transform: translateY(-2px);
+            border-color: rgba(127, 90, 240, 0.5);
+        }
+
+        .result-item .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2cb67d;
+            margin-bottom: 0.3rem;
+        }
+
+        .result-item .label {
+            font-size: 0.85rem;
+            color: #94a1b2;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ai-insight {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            background: rgba(44, 182, 125, 0.08);
+            border: 1px solid rgba(44, 182, 125, 0.2);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #fffffe;
+        }
+
+        .ai-insight strong {
+            color: #2cb67d;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #72757e;
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: #7f5af0;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.6rem;
+            }
+            .card {
+                padding: 1.25rem;
+            }
+            .result-item .value {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI ROI Calculator</h1>
+            <p>Estimate how much time and money AI tools can save your workflow</p>
+        </header>
+
+        <div class="card">
+            <div class="input-group">
+                <label>Hours spent on this task per week</label>
+                <div class="hint">e.g. writing emails, generating reports, coding boilerplate</div>
+                <input type="number" id="hoursPerWeek" value="10" min="1" max="80" step="1">
+            </div>
+
+            <div class="input-group">
+                <label>Your hourly rate ($)</label>
+                <div class="hint">Your billable rate or salary equivalent</div>
+                <input type="number" id="hourlyRate" value="50" min="10" max="500" step="5">
+            </div>
+
+            <div class="input-group">
+                <label>Estimated AI time savings: <span class="range-value" id="savingsDisplay">40%</span></label>
+                <div class="hint">How much of this task can AI handle or accelerate?</div>
+                <input type="range" id="savingsPercent" value="40" min="10" max="90" step="5">
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="results">
+                <div class="result-item">
+                    <div class="value" id="weeklyHours">4.0</div>
+                    <div class="label">Hours saved / week</div>
+                </div>
+                <div class="result-item">
+                    <div class="value" id="monthlySavings">$800</div>
+                    <div class="label">Monthly savings</div>
+                </div>
+                <div class="result-item">
+                    <div class="value" id="yearlySavings">$9,600</div>
+                    <div class="label">Yearly savings</div>
+                </div>
+                <div class="result-item">
+                    <div class="value" id="daysBack">26</div>
+                    <div class="label">Days reclaimed / year</div>
+                </div>
+            </div>
+
+            <div class="ai-insight" id="insight">
+                <strong>AI Insight:</strong> At your current rate, adopting AI tools for this task is like hiring a part-time assistant for free. You'd reclaim over 3 weeks of productive time annually.
+            </div>
+        </div>
+
+        <footer>
+            <p>Built by <a href="https://ctaio.dev" target="_blank">ctaio.dev</a> | Powered by AI-driven development</p>
+        </footer>
+    </div>
+
+    <script>
+        const hoursInput = document.getElementById('hoursPerWeek');
+        const rateInput = document.getElementById('hourlyRate');
+        const savingsSlider = document.getElementById('savingsPercent');
+        const savingsDisplay = document.getElementById('savingsDisplay');
+
+        const weeklyHoursEl = document.getElementById('weeklyHours');
+        const monthlySavingsEl = document.getElementById('monthlySavings');
+        const yearlySavingsEl = document.getElementById('yearlySavings');
+        const daysBackEl = document.getElementById('daysBack');
+        const insightEl = document.getElementById('insight');
+
+        function calculate() {
+            const hours = parseFloat(hoursInput.value) || 0;
+            const rate = parseFloat(rateInput.value) || 0;
+            const savings = parseFloat(savingsSlider.value) / 100;
+
+            const weeklySaved = hours * savings;
+            const monthly = weeklySaved * rate * 4.33;
+            const yearly = monthly * 12;
+            const daysPerYear = (weeklySaved * 52) / 8;
+
+            savingsDisplay.textContent = `${Math.round(savings * 100)}%`;
+            weeklyHoursEl.textContent = weeklySaved.toFixed(1);
+            monthlySavingsEl.textContent = `$${Math.round(monthly).toLocaleString()}`;
+            yearlySavingsEl.textContent = `$${Math.round(yearly).toLocaleString()}`;
+            daysBackEl.textContent = Math.round(daysPerYear);
+
+            // Generate contextual AI insight based on savings tier
+            let insight = '';
+            if (yearly > 50000) {
+                insight = `At <strong>$${Math.round(yearly).toLocaleString()}/year</strong> in savings, AI adoption here isn't optional — it's a competitive advantage. This is equivalent to a full salary you're leaving on the table.`;
+            } else if (yearly > 20000) {
+                insight = `<strong>$${Math.round(yearly).toLocaleString()}/year</strong> is significant. That's enough to fund another tool subscription, hire a contractor, or reinvest in growth. AI pays for itself many times over here.`;
+            } else if (yearly > 5000) {
+                insight = `At your current rate, adopting AI tools for this task is like hiring a part-time assistant for free. You'd reclaim <strong>${Math.round(daysPerYear)} working days</strong> annually.`;
+            } else {
+                insight = `Even small wins compound. <strong>${weeklySaved.toFixed(1)} hours/week</strong> freed up means more focus time for high-value work that AI can't replace — strategy, creativity, and relationships.`;
+            }
+
+            insightEl.innerHTML = `<strong>AI Insight:</strong> ${insight}`;
+        }
+
+        hoursInput.addEventListener('input', calculate);
+        rateInput.addEventListener('input', calculate);
+        savingsSlider.addEventListener('input', calculate);
+
+        // Initial calculation on page load
+        calculate();
+    </script>
+</body>
+</html>
